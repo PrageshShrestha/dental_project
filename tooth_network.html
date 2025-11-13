@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #111111;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "17_0", "label": "17", "physics": false, "shape": "dot", "title": "Tooth: 17\u003cbr\u003econf: 0.83\u003cbr\u003ecenter: (1128.9,994.7)", "x": 1128.8634033203125, "y": -994.6593017578125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "36_1", "label": "36", "physics": false, "shape": "dot", "title": "Tooth: 36\u003cbr\u003econf: 0.80\u003cbr\u003ecenter: (2986.8,1536.7)", "x": 2986.76806640625, "y": -1536.7431640625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "15_2", "label": "15", "physics": false, "shape": "dot", "title": "Tooth: 15\u003cbr\u003econf: 0.80\u003cbr\u003ecenter: (1511.7,1069.1)", "x": 1511.720947265625, "y": -1069.1021728515625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "48_3", "label": "48", "physics": false, "shape": "dot", "title": "Tooth: 48\u003cbr\u003econf: 0.76\u003cbr\u003ecenter: (879.9,1340.6)", "x": 879.899658203125, "y": -1340.552734375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "14_4", "label": "14", "physics": false, "shape": "dot", "title": "Tooth: 14\u003cbr\u003econf: 0.72\u003cbr\u003ecenter: (1647.5,1045.6)", "x": 1647.52099609375, "y": -1045.64599609375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "23_5", "label": "23", "physics": false, "shape": "dot", "title": "Tooth: 23\u003cbr\u003econf: 0.72\u003cbr\u003ecenter: (2555.0,1039.7)", "x": 2555.02197265625, "y": -1039.702880859375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "12_6", "label": "12", "physics": false, "shape": "dot", "title": "Tooth: 12\u003cbr\u003econf: 0.72\u003cbr\u003ecenter: (1938.9,1062.2)", "x": 1938.86279296875, "y": -1062.22265625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "11_7", "label": "11", "physics": false, "shape": "dot", "title": "Tooth: 11\u003cbr\u003econf: 0.70\u003cbr\u003ecenter: (2235.8,1046.3)", "x": 2235.81103515625, "y": -1046.3336181640625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "26_8", "label": "26", "physics": false, "shape": "dot", "title": "Tooth: 26\u003cbr\u003econf: 0.69\u003cbr\u003ecenter: (3006.8,1041.6)", "x": 3006.830810546875, "y": -1041.6029052734375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "35_9", "label": "35", "physics": false, "shape": "dot", "title": "Tooth: 35\u003cbr\u003econf: 0.68\u003cbr\u003ecenter: (2766.7,1581.5)", "x": 2766.670166015625, "y": -1581.470703125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "47_10", "label": "47", "physics": false, "shape": "dot", "title": "Tooth: 47\u003cbr\u003econf: 0.68\u003cbr\u003ecenter: (1117.9,1451.8)", "x": 1117.86474609375, "y": -1451.7664794921875}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "13_11", "label": "13", "physics": false, "shape": "dot", "title": "Tooth: 13\u003cbr\u003econf: 0.66\u003cbr\u003ecenter: (1782.8,1008.3)", "x": 1782.8466796875, "y": -1008.3003540039062}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "17_12", "label": "17", "physics": false, "shape": "dot", "title": "Tooth: 17\u003cbr\u003econf: 0.66\u003cbr\u003ecenter: (3219.2,1007.8)", "x": 3219.18603515625, "y": -1007.7819213867188}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "43_13", "label": "43", "physics": false, "shape": "dot", "title": "Tooth: 43\u003cbr\u003econf: 0.65\u003cbr\u003ecenter: (1845.9,1611.4)", "x": 1845.937255859375, "y": -1611.39111328125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "25_14", "label": "25", "physics": false, "shape": "dot", "title": "Tooth: 25\u003cbr\u003econf: 0.64\u003cbr\u003ecenter: (2830.6,1044.7)", "x": 2830.6484375, "y": -1044.7021484375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "31_15", "label": "31", "physics": false, "shape": "dot", "title": "Tooth: 31\u003cbr\u003econf: 0.63\u003cbr\u003ecenter: (2199.0,1582.4)", "x": 2198.968505859375, "y": -1582.3834228515625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "11_16", "label": "11", "physics": false, "shape": "dot", "title": "Tooth: 11\u003cbr\u003econf: 0.61\u003cbr\u003ecenter: (2071.4,1035.5)", "x": 2071.425048828125, "y": -1035.546630859375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "32_17", "label": "32", "physics": false, "shape": "dot", "title": "Tooth: 32\u003cbr\u003econf: 0.60\u003cbr\u003ecenter: (1985.4,1577.9)", "x": 1985.355224609375, "y": -1577.8809814453125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "45_18", "label": "45", "physics": false, "shape": "dot", "title": "Tooth: 45\u003cbr\u003econf: 0.59\u003cbr\u003ecenter: (1559.9,1576.3)", "x": 1559.89306640625, "y": -1576.319091796875}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "42_19", "label": "42", "physics": false, "shape": "dot", "title": "Tooth: 42\u003cbr\u003econf: 0.58\u003cbr\u003ecenter: (1983.4,1580.2)", "x": 1983.4346923828125, "y": -1580.2119140625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "16_20", "label": "16", "physics": false, "shape": "dot", "title": "Tooth: 16\u003cbr\u003econf: 0.57\u003cbr\u003ecenter: (1331.7,1041.2)", "x": 1331.6904296875, "y": -1041.2178955078125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "42_21", "label": "42", "physics": false, "shape": "dot", "title": "Tooth: 42\u003cbr\u003econf: 0.56\u003cbr\u003ecenter: (2316.9,1587.6)", "x": 2316.890625, "y": -1587.615234375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "33_22", "label": "33", "physics": false, "shape": "dot", "title": "Tooth: 33\u003cbr\u003econf: 0.55\u003cbr\u003ecenter: (2450.5,1605.9)", "x": 2450.4677734375, "y": -1605.93603515625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "35_23", "label": "35", "physics": false, "shape": "dot", "title": "Tooth: 35\u003cbr\u003econf: 0.54\u003cbr\u003ecenter: (1554.1,1578.0)", "x": 1554.06884765625, "y": -1578.030029296875}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "24_24", "label": "24", "physics": false, "shape": "dot", "title": "Tooth: 24\u003cbr\u003econf: 0.54\u003cbr\u003ecenter: (2689.2,1056.9)", "x": 2689.2255859375, "y": -1056.9385986328125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "22_25", "label": "22", "physics": false, "shape": "dot", "title": "Tooth: 22\u003cbr\u003econf: 0.51\u003cbr\u003ecenter: (1940.0,1055.8)", "x": 1939.975341796875, "y": -1055.803466796875}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "22_26", "label": "22", "physics": false, "shape": "dot", "title": "Tooth: 22\u003cbr\u003econf: 0.50\u003cbr\u003ecenter: (2397.9,1058.4)", "x": 2397.85888671875, "y": -1058.431884765625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "21_27", "label": "21", "physics": false, "shape": "dot", "title": "Tooth: 21\u003cbr\u003econf: 0.48\u003cbr\u003ecenter: (2236.7,1054.7)", "x": 2236.66650390625, "y": -1054.6865234375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "34_28", "label": "34", "physics": false, "shape": "dot", "title": "Tooth: 34\u003cbr\u003econf: 0.48\u003cbr\u003ecenter: (2603.5,1594.2)", "x": 2603.481201171875, "y": -1594.244384765625}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "44_29", "label": "44", "physics": false, "shape": "dot", "title": "Tooth: 44\u003cbr\u003econf: 0.45\u003cbr\u003ecenter: (1704.5,1594.3)", "x": 1704.528076171875, "y": -1594.32080078125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "41_30", "label": "41", "physics": false, "shape": "dot", "title": "Tooth: 41\u003cbr\u003econf: 0.43\u003cbr\u003ecenter: (2095.6,1570.9)", "x": 2095.595703125, "y": -1570.87158203125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "27_31", "label": "27", "physics": false, "shape": "dot", "title": "Tooth: 27\u003cbr\u003econf: 0.42\u003cbr\u003ecenter: (3220.6,1006.8)", "x": 3220.552978515625, "y": -1006.7664794921875}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "16_32", "label": "16", "physics": false, "shape": "dot", "title": "Tooth: 16\u003cbr\u003econf: 0.41\u003cbr\u003ecenter: (3005.8,1031.1)", "x": 3005.816162109375, "y": -1031.1273193359375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "46_33", "label": "46", "physics": false, "shape": "dot", "title": "Tooth: 46\u003cbr\u003econf: 0.40\u003cbr\u003ecenter: (1347.7,1543.6)", "x": 1347.707275390625, "y": -1543.56787109375}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "37_34", "label": "37", "physics": false, "shape": "dot", "title": "Tooth: 37\u003cbr\u003econf: 0.39\u003cbr\u003ecenter: (3213.5,1473.1)", "x": 3213.520263671875, "y": -1473.0528564453125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "41_35", "label": "41", "physics": false, "shape": "dot", "title": "Tooth: 41\u003cbr\u003econf: 0.38\u003cbr\u003ecenter: (2204.2,1575.0)", "x": 2204.17236328125, "y": -1574.97314453125}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "36_36", "label": "36", "physics": false, "shape": "dot", "title": "Tooth: 36\u003cbr\u003econf: 0.32\u003cbr\u003ecenter: (1350.3,1542.9)", "x": 1350.323486328125, "y": -1542.8778076171875}, {"color": "#97c2fc", "font": {"color": "#ffffff"}, "id": "28_37", "label": "28", "physics": false, "shape": "dot", "title": "Tooth: 28\u003cbr\u003econf: 0.30\u003cbr\u003ecenter: (983.9,885.5)", "x": 983.86767578125, "y": -885.492919921875}]);
+                  edges = new vis.DataSet([{"from": "17_0", "title": "dist: 181.5", "to": "28_37", "value": 1.2}, {"from": "17_0", "title": "dist: 208.1", "to": "16_20", "value": 1.2}, {"from": "17_0", "title": "dist: 426.2", "to": "48_3", "value": 2}, {"from": "17_0", "title": "dist: 457.2", "to": "47_10", "value": 2}, {"from": "36_1", "title": "dist: 224.6", "to": "35_9", "value": 1.2}, {"from": "36_1", "title": "dist: 235.5", "to": "37_34", "value": 1.2}, {"from": "36_1", "title": "dist: 495.5", "to": "26_8", "value": 2}, {"from": "36_1", "title": "dist: 516.2", "to": "25_14", "value": 2}, {"from": "15_2", "title": "dist: 182.2", "to": "16_20", "value": 1.2}, {"from": "15_2", "title": "dist: 137.8", "to": "14_4", "value": 1.2}, {"from": "15_2", "title": "dist: 500.5", "to": "36_36", "value": 2}, {"from": "15_2", "title": "dist: 509.5", "to": "45_18", "value": 2}, {"from": "15_2", "title": "dist: 510.7", "to": "35_23", "value": 2}, {"from": "15_2", "title": "dist: 502.0", "to": "46_33", "value": 2}, {"from": "48_3", "title": "dist: 262.7", "to": "47_10", "value": 1.2}, {"from": "48_3", "title": "dist: 466.8", "to": "28_37", "value": 2}, {"from": "14_4", "title": "dist: 140.4", "to": "13_11", "value": 1.2}, {"from": "14_4", "title": "dist: 537.9", "to": "45_18", "value": 2}, {"from": "14_4", "title": "dist: 551.6", "to": "44_29", "value": 2}, {"from": "23_5", "title": "dist: 158.3", "to": "22_26", "value": 1.2}, {"from": "23_5", "title": "dist: 135.3", "to": "24_24", "value": 1.2}, {"from": "23_5", "title": "dist: 556.7", "to": "34_28", "value": 2}, {"from": "12_6", "title": "dist: 165.1", "to": "13_11", "value": 1.2}, {"from": "12_6", "title": "dist: 6.5", "to": "22_25", "value": 1.2}, {"from": "12_6", "title": "dist: 517.7", "to": "32_17", "value": 2}, {"from": "12_6", "title": "dist: 557.0", "to": "43_13", "value": 2}, {"from": "12_6", "title": "dist: 519.9", "to": "42_19", "value": 2}, {"from": "12_6", "title": "dist: 532.2", "to": "41_30", "value": 2}, {"from": "11_7", "title": "dist: 164.7", "to": "11_16", "value": 1.2}, {"from": "11_7", "title": "dist: 8.4", "to": "21_27", "value": 1.2}, {"from": "11_7", "title": "dist: 529.6", "to": "41_35", "value": 2}, {"from": "26_8", "title": "dist: 10.5", "to": "16_32", "value": 1.2}, {"from": "26_8", "title": "dist: 215.0", "to": "17_12", "value": 1.2}, {"from": "26_8", "title": "dist: 478.4", "to": "37_34", "value": 2}, {"from": "35_9", "title": "dist: 163.7", "to": "34_28", "value": 1.2}, {"from": "35_9", "title": "dist: 530.2", "to": "24_24", "value": 2}, {"from": "47_10", "title": "dist: 247.5", "to": "46_33", "value": 1.2}, {"from": "47_10", "title": "dist: 462.9", "to": "16_20", "value": 2}, {"from": "13_11", "title": "dist: 591.2", "to": "44_29", "value": 2}, {"from": "17_12", "title": "dist: 1.7", "to": "27_31", "value": 1.2}, {"from": "17_12", "title": "dist: 465.3", "to": "37_34", "value": 2}, {"from": "43_13", "title": "dist: 142.4", "to": "44_29", "value": 1.2}, {"from": "43_13", "title": "dist: 141.0", "to": "42_19", "value": 1.2}, {"from": "25_14", "title": "dist: 142.0", "to": "24_24", "value": 1.2}, {"from": "25_14", "title": "dist: 175.7", "to": "16_32", "value": 1.2}, {"from": "31_15", "title": "dist: 104.0", "to": "41_30", "value": 1.2}, {"from": "31_15", "title": "dist: 9.1", "to": "41_35", "value": 1.2}, {"from": "31_15", "title": "dist: 529.0", "to": "21_27", "value": 2}, {"from": "11_16", "title": "dist: 133.0", "to": "22_25", "value": 1.2}, {"from": "11_16", "title": "dist: 535.9", "to": "41_30", "value": 2}, {"from": "32_17", "title": "dist: 3.0", "to": "42_19", "value": 1.2}, {"from": "32_17", "title": "dist: 110.5", "to": "41_30", "value": 1.2}, {"from": "32_17", "title": "dist: 524.0", "to": "22_25", "value": 2}, {"from": "45_18", "title": "dist: 6.1", "to": "35_23", "value": 1.2}, {"from": "45_18", "title": "dist: 145.8", "to": "44_29", "value": 1.2}, {"from": "42_21", "title": "dist: 113.4", "to": "41_35", "value": 1.2}, {"from": "42_21", "title": "dist: 134.8", "to": "33_22", "value": 1.2}, {"from": "42_21", "title": "dist: 535.3", "to": "22_26", "value": 2}, {"from": "33_22", "title": "dist: 153.5", "to": "34_28", "value": 1.2}, {"from": "33_22", "title": "dist: 550.0", "to": "22_26", "value": 2}, {"from": "35_23", "title": "dist: 206.8", "to": "36_36", "value": 1.2}, {"from": "24_24", "title": "dist: 544.1", "to": "34_28", "value": 2}, {"from": "22_26", "title": "dist: 161.2", "to": "21_27", "value": 1.2}, {"from": "21_27", "title": "dist: 521.3", "to": "41_35", "value": 2}, {"from": "27_31", "title": "dist: 466.3", "to": "37_34", "value": 2}, {"from": "16_32", "title": "dist: 488.3", "to": "37_34", "value": 2}, {"from": "46_33", "title": "dist: 2.7", "to": "36_36", "value": 1.2}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"size": 16}}, "edges": {"smooth": false, "color": {"inherit": true}}, "interaction": {"hover": true, "tooltipDelay": 100}, "physics": {"enabled": true, "stabilization": {"iterations": 200}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
